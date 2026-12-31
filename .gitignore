@@ -6,7 +6,6 @@
 !/README.ja.md
 !/images/
 !/THIRD_PARTY_LICENSES.md
-!/배포.cmd
 !/app/
 /app/*
 !/app/Directory.Build.*
