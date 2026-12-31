@@ -27,12 +27,12 @@ Tested on a PC with an RTX 4070 Ti SUPER (16 GB) and 32 GB of RAM.
 
 ## Starting the program
 
-1. Extract the whole ZIP file you received. A short path such as `D:\hanako` works best. Avoid the Desktop and Documents folders if they are uploaded to OneDrive.
+1. Download [hanako_photogra_lite.zip](https://huggingface.co/hanakoalpha/hanako_photogra_lite/resolve/main/hanako_photogra_lite.zip) (9.3 GB) and extract everything. A short path such as `D:\hanako` works best. Avoid the Desktop and Documents folders if they are uploaded to OneDrive.
 2. Double-click `hanako_photogra_lite` in the extracted folder. There is nothing to install.
 3. If "Windows protected your PC" appears, click **More info**, then **Run anyway**. The program is not signed, so this appears once.
 4. Use the button at the top right to switch the language. The program starts in Korean, or in Japanese if your Windows is in Japanese.
 
-This repository contains only the source code. The AI models and libraries are not included, so the program will not run from the repository alone.
+This repository contains only the source code, without the AI models and libraries. To run the program, download the ZIP above.
 
 ## 1. Take photos
 

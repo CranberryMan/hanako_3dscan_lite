@@ -25,12 +25,12 @@ RTX 4070 Ti SUPER(16GB), 메모리 32GB인 PC에서 시험했습니다.
 
 ## 켜기
 
-1. 받은 ZIP 파일을 모두 풉니다. `D:\hanako`처럼 짧은 경로가 좋습니다. OneDrive로 올라가는 바탕 화면이나 문서 폴더는 피합니다.
+1. [hanako_photogra_lite.zip](https://huggingface.co/hanakoalpha/hanako_photogra_lite/resolve/main/hanako_photogra_lite.zip) (9.3GB)을 받아 모두 풉니다. `D:\hanako`처럼 짧은 경로가 좋습니다. OneDrive로 올라가는 바탕 화면이나 문서 폴더는 피합니다.
 2. 푼 폴더의 `hanako_photogra_lite`를 두 번 누릅니다. 설치는 없습니다.
 3. "Windows의 PC 보호" 창이 뜨면 **추가 정보**를 누른 뒤 **실행**을 누릅니다. 서명하지 않은 프로그램이라 처음 한 번 나옵니다.
 4. 화면 언어는 오른쪽 위의 단추로 바꿉니다. 한국어와 일본어가 있습니다.
 
-이 저장소에는 소스만 있습니다. AI 모델과 라이브러리는 들어 있지 않아, 저장소만 받아서는 실행되지 않습니다.
+이 저장소에는 소스만 있고 AI 모델과 라이브러리는 없습니다. 실행하려면 위의 ZIP을 받아야 합니다.
 
 ## 1. 사진 찍기
 
