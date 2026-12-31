@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>하나코의 포토그라메트리 lite 사용법</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6f9;color:#182b3f;font:16px/1.7 "Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+main{max-width:900px;margin:auto;padding:32px 5% 56px}header{border-bottom:3px solid #126865;padding:0 0 18px}
+h1{font-size:clamp(25px,4vw,34px);line-height:1.35;letter-spacing:-.05em;margin:0 0 8px}h2{font-size:21px;letter-spacing:-.04em;margin:28px 0 8px}h3{font-size:16px;margin:16px 0 4px}
+p{margin:6px 0}b{color:#065f59}nav{display:flex;gap:6px 18px;flex-wrap:wrap;margin-top:14px;font-size:14px}a{color:#145b96}
+ol,ul{padding-left:24px;margin:6px 0}li{margin:6px 0}code{font-size:.93em}
+.note{margin:14px 0;padding:12px 16px;background:#e1efec;border-left:4px solid #167870}
+table{width:100%;border-collapse:collapse;font-size:15px}th,td{padding:8px 10px;border-bottom:1px solid #d2dce4;text-align:left;vertical-align:top}th{white-space:nowrap}td:first-child{width:38%}
+@media print{body{background:white;font-size:10.8pt}nav{display:none}main{padding:0}tr{break-inside:avoid}}
+</style></head><body><main>
+<header><h1>사진으로 물체를 3D로 만들기</h1>
+<p>피규어, 인형, 소품을 폰으로 20~40장 찍어 넣으면 3D가 됩니다. VRChat 월드, 3D 프로그램, 3D 프린터에서 쓸 수 있습니다.</p>
+<nav><a href="#shoot">1. 찍기</a><a href="#make">2. 만들기</a><a href="#trim">3. 다듬기</a><a href="#export">4. 내보내기</a><a href="#unity">Unity에 놓기</a><a href="#help">문제가 생겼을 때</a></nav></header>
+
+<section id="shoot"><h2>1. 찍기</h2>
+<ul>
+<li>물체는 가만히 두고 <b>사람이 둘레를 돌며</b> 찍습니다. 물체를 돌리면 배경과 어긋나 사진이 이어지지 않습니다.</li>
+<li>한 걸음(15도쯤)마다 한 장씩, 물체와 비슷한 높이에서 한 바퀴, 위에서 비스듬히 한 바퀴 찍습니다. <b>찍지 않은 쪽은 만들 수 없습니다.</b></li>
+<li>물체가 화면의 절반쯤 차게 하고, 놓인 자리의 무늬나 둘레의 물건도 함께 나오게 합니다. 사진끼리 잇는 데 씁니다. 무늬 없는 책상이라면 신문지나 무늬 있는 천을 깔면 좋습니다.</li>
+<li>물체 앞을 다른 물건이 가리지 않게 치웁니다.</li>
+<li>밝은 곳에서 흔들리지 않게 찍습니다. <b>인물 사진 모드는 끕니다.</b> 배경을 흐리는 효과가 물체의 가장자리까지 뭉갭니다. 필터와 플래시도 쓰지 않습니다.</li>
+<li>유리나 거울처럼 비치는 것은 모양이 잘 나오지 않습니다.</li>
+</ul>
+<p class="note">메신저로 보낸 사진은 크기가 줄어 있습니다. 폰에 있는 <b>원본</b>을 PC로 옮겨 쓰세요. 아이폰 사진(HEIC)도 그대로 됩니다.</p></section>
+
+<section id="make"><h2>2. 만들기</h2>
+<ol>
+<li>첫 화면의 <b>물체를 찍은 사진</b>에서 사진을 모두 고르고 <b>물체의 이름</b>을 적습니다. <b>결과를 저장할 폴더</b>는 저절로 정해지고, 바꿀 수도 있습니다. 물체 하나에 0.5GB쯤 쌓입니다.</li>
+<li><b>[새 프로젝트 만들기]</b>를 누르면 <b>2. 물체 만들기</b> 화면이 열리고 사진이 들어갑니다.</li>
+<li><b>[만들기]</b>를 누릅니다. 사진 20장이면 5분, 40장이면 7분쯤 걸립니다. 배경과 책상은 저절로 빠집니다.</li>
+</ol>
+<p>도중에 취소하거나 앱을 꺼도 끝난 단계는 남아 있어 이어서 할 수 있습니다. 앱을 다시 켜면 <b>최근에 연 프로젝트</b>를 누르거나, <b>[기존 프로젝트 열기…]</b>에서 프로젝트 폴더 안의 <code>.3dhanako</code> 파일을 고릅니다.</p>
+<h3>다른 것을 골랐을 때</h3>
+<p>만들기 시작하고 1분쯤 지나면 사진마다 고른 물체가 밝게 보입니다. 엉뚱한 것이 골라졌으면 끝까지 기다리지 말고 <b>[취소]</b>를 누르고 고치세요.</p>
+<ol>
+<li>사진을 누르면 크게 열립니다. 빠진 곳은 누르고, 물체가 아닌 곳은 <b>Shift</b>를 누른 채 누릅니다. 잘못 찍은 점은 한 번 더 누르면 없어집니다. 한 장에서 고쳐도 다른 사진까지 따라갑니다.</li>
+<li>아예 다른 물건이 골라졌으면 <b>[처음부터 직접 고르기]</b>를 누르고 만들 물체를 누릅니다.</li>
+<li><b>[물체 다시 고르기]</b>를 누르고, 맞게 골라졌으면 <b>[다시 만들기]</b>를 누릅니다.</li>
+</ol>
+<h3>더 또렷하게 만들려면</h3>
+<ul>
+<li>왼쪽 아래의 <b>찍은 자리</b>는 위에서 본 그림입니다. <b>주황색은 찍지 않은 쪽</b>이라 모양이 어림입니다. 물체를 그대로 두었다면 그쪽에서 더 찍어 <b>[사진 더하기…]</b>로 넣고 <b>[다시 만들기]</b>를 누르세요.</li>
+<li>흐리거나 가려진 사진은 사진 아래의 <b>쓰기</b>를 끄고 다시 만듭니다.</li>
+<li><b>메시 면 수</b>는 <b>보통</b>이면 충분합니다. 월드에 여러 개를 놓을 때는 <b>가볍게</b>로 만드세요.</li>
+</ul></section>
+
+<section id="trim"><h2>3. 다듬기</h2>
+<p>괜찮으면 건너뛰어도 됩니다. 3D 화면은 <b>오른쪽 드래그</b>로 돌려 보고, <b>휠</b>로 다가가고, <b>W·A·S·D</b>나 휠 클릭 드래그로 옮깁니다. 위쪽의 <b>[다듬기]</b>를 누르면 도구가 나오고, 도구는 모두 <b>왼쪽 버튼</b>으로 씁니다.</p>
+<table><tbody>
+<tr><td>지우개</td><td>문지른 겉면을 지웁니다. 안쪽 면은 그대로 둡니다.</td></tr>
+<tr><td>올가미, 고르기 붓</td><td>둘러싸거나 문지른 곳이 파랗게 골라집니다. 잘못 고른 곳은 <b>Shift</b>를 누른 채 다시 고르면 빠집니다. <b>[고른 곳 지우기]</b>를 눌러야 지워집니다.</td></tr>
+<tr><td>구멍 메우기</td><td>분홍색 선으로 둘러싸인 구멍을 누르면 메웁니다. 작은 것은 <b>[작은 구멍 모두 메우기]</b>로 한 번에 메웁니다.</td></tr>
+<tr><td>스무딩, 평탄화</td><td>울퉁불퉁한 곳을 부드럽게 하거나 평평하게 폅니다. 누르고만 있어도 계속 바뀝니다.</td></tr>
+<tr><td>올리기, 내리기</td><td>파인 곳을 올리고, 튀어나온 곳을 내립니다.</td></tr>
+<tr><td>떠 있는 조각 지우기</td><td>물체에서 떨어져 허공에 뜬 작은 조각을 한 번에 지웁니다.</td></tr>
+</tbody></table>
+<p>붓 크기는 <b>[</b>와 <b>]</b> 키로도 바꿉니다. <b>[되돌리기 (Ctrl+Z)]</b>는 하나씩, <b>[처음 모양으로]</b>는 모두 되돌립니다. 끝나면 <b>[적용]</b>을 누릅니다. 10초쯤이면 텍스처를 다시 입힙니다. 다듬은 것은 저절로 저장되어 나중에 이어서 할 수 있습니다.</p></section>
+
+<section id="export"><h2>4. 내보내기</h2>
+<p><b>물체의 실제 높이</b>를 자로 재어 cm로 적고, 쓸 곳에 맞는 <b>파일 형식</b>을 골라 <b>[내보내기]</b>를 누릅니다. 여러 개를 함께 골라도 됩니다. 내보낼 때마다 새 폴더를 만들므로 앞서 내보낸 것은 그대로 남습니다.</p>
+<table><tbody>
+<tr><td>VRChat, Unity</td><td>Unity 패키지</td></tr>
+<tr><td>Blender, 웹</td><td>GLB. 텍스처까지 파일 하나에 들어 있습니다.</td></tr>
+<tr><td>Unreal, Maya</td><td>FBX. 옆의 PNG를 함께 가져갑니다.</td></tr>
+<tr><td>그 밖의 3D 프로그램</td><td>OBJ. MTL과 PNG를 함께 가져갑니다.</td></tr>
+<tr><td>3D 프린터</td><td>STL(색 없음)이나 3MF(색까지). 단위는 밀리미터입니다. 내보낸 뒤 구멍이 남았다고 나오면 <b>[다듬기]</b>에서 메우고 다시 내보내세요.</td></tr>
+</tbody></table></section>
+
+<section id="unity"><h2>Unity에 놓기</h2>
+<ol>
+<li>VRChat Creator Companion에서 <b>Worlds</b> 프로젝트를 만들어 엽니다(Unity 2022.3.22f1). 이미 만들던 월드에 넣어도 됩니다.</li>
+<li>내보낸 폴더의 <code>.unitypackage</code>를 두 번 눌러 가져옵니다. 이 파일을 만드는 데는 Unity가 필요 없습니다.</li>
+<li>Project 창에서 <code>t:Prefab</code>을 검색해, 내보낸 이름의 프리팹을 Hierarchy로 끌어 놓습니다. 적어 넣은 실제 크기로 들어가고, 바닥의 가운데가 기준점입니다.</li>
+</ol>
+<h3>월드에서 손으로 집게 하기</h3>
+<p>놓은 물체를 고르고 Inspector의 <b>Add Component</b>에서 <b>Rigidbody</b>와 <b>VRC Pickup</b>을 더합니다. 함께 있는 사람에게도 움직임이 보이게 하려면 <b>VRC Object Sync</b>도 더합니다. 손이 닿는 상자(Box Collider)는 이미 들어 있습니다. 놓았을 때 떨어지지 않고 그 자리에 있게 하려면 Rigidbody의 <b>Use Gravity</b>를 끄고 <b>Is Kinematic</b>을 켭니다.</p></section>
+
+<section id="help"><h2>문제가 생겼을 때</h2>
+<table><tbody>
+<tr><td>사진을 서로 잇지 못했습니다</td><td>사진 사이가 너무 벌어졌거나 둘레에 무늬가 없는 것입니다. 무늬 있는 천이나 신문지 위에 놓고, 조금씩 돌며 20장 넘게 다시 찍으세요.</td></tr>
+<tr><td>이어지지 않아 쓰지 못함</td><td>그 사진만 빠진 것입니다. 앞뒤 사진과의 사이를 잇는 사진을 더 찍어 넣으세요.</td></tr>
+<tr><td>물체를 골라내지 못했습니다</td><td>사진 하나를 눌러 만들 물체를 직접 고른 뒤 다시 만듭니다.</td></tr>
+<tr><td>한쪽이 뭉개지거나 비어 있다</td><td><b>찍은 자리</b>에서 주황색인 쪽입니다. 그쪽에서 더 찍어 넣으세요.</td></tr>
+<tr><td>사진에 맞춰 다듬지 못한 모양입니다</td><td>대개 그래픽 메모리가 모자란 것입니다. 게임이나 VRChat처럼 그래픽카드를 쓰는 프로그램을 끄고 <b>[다시 만들기]</b>를 누르세요.</td></tr>
+<tr><td>메모리가 모자라 메시를 만들 수 없음</td><td>다른 프로그램을 닫고 <b>[다시 만들기]</b>를 누릅니다. 끝난 단계는 다시 하지 않습니다.</td></tr>
+<tr><td>그래픽 드라이버가 오래되었습니다</td><td>NVIDIA 누리집에서 최신 드라이버를 설치하고 PC를 다시 켭니다.</td></tr>
+<tr><td>360 영상으로 만든 프로젝트입니다</td><td>방을 만드는 본 프로그램(하나코의 포토그라메트리)의 프로젝트입니다. 이 프로그램에서는 열 수 없습니다. 반대로 여기서 만든 물체는 본 프로그램에서 열거나 방에 바꿔 넣을 수 있습니다.</td></tr>
+<tr><td>프로그램 파일이 없거나 망가졌습니다</td><td>프로그램을 끄고, 받은 ZIP을 다시 풀어 덮어쓰세요.</td></tr>
+<tr><td>글자가 너무 작거나 크다</td><td><b>Ctrl+휠</b>로 바꿉니다. 바꾼 크기는 다음에도 그대로입니다. <b>Ctrl+0</b>을 누르면 창에 맞춘 크기로 돌아갑니다.</td></tr>
+</tbody></table>
+<p>그래도 안 되면 화면 오른쪽 아래의 <b>[문제 알리기]</b>로 기록 파일을 만들어, 이 프로그램을 준 사람에게 보내 주세요. PC 사양과 작업 기록이 들어 있고, 이름과 폴더는 가려집니다.</p>
+<p>자세한 기록은 화면 맨 아래 <b>작업 기록</b>에 있습니다.</p></section>
+</main></body></html>

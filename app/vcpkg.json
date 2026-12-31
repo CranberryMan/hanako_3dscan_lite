@@ -1,0 +1,23 @@
+{
+  "name": "hanako-photogra-lite",
+  "version-string": "0.9.5",
+  "description": "libs/x64-windows was built with these settings (vcpkg, triplet x64-windows, MSVC 14.44, CUDA 13.4). The build does not call vcpkg.",
+  "builtin-baseline": "d07e37a8b507a250a09696253b41e1a82df0240e",
+  "dependencies": [
+    "nlohmann-json",
+    {
+      "name": "ffmpeg",
+      "default-features": false,
+      "features": [ "avcodec", "avformat", "swscale" ]
+    },
+    {
+      "name": "opencv4",
+      "default-features": false,
+      "features": [ "jpeg", "png", "thread", "intrinsics" ]
+    },
+    {
+      "name": "colmap",
+      "features": [ "cuda-redist" ]
+    }
+  ]
+}

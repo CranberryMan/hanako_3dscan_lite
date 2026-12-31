@@ -1,0 +1,33 @@
+
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36511.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "Scan360App", "Scan360App\Scan360App.vcxproj", "{7D0B6E52-3C41-4F0A-9E6B-2A5C8D17F3B0}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "Scan360Core", "Scan360Core\Scan360Core.vcxproj", "{B94F1A6C-58E2-4D37-8C05-6E1D90A7B2C4}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "Scan360Launcher", "Scan360Launcher\Scan360Launcher.vcxproj", "{E16A3D8F-07B5-49C2-A4DE-91C3F5B8602A}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution Items", "{5B8E2C17-94D3-4A6F-B0C1-7F2E3D4A5B69}"
+	ProjectSection(SolutionItems) = preProject
+		Directory.Build.props = Directory.Build.props
+		vcpkg.json = vcpkg.json
+	EndProjectSection
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Release|x64 = Release|x64
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{7D0B6E52-3C41-4F0A-9E6B-2A5C8D17F3B0}.Release|x64.ActiveCfg = Release|x64
+		{7D0B6E52-3C41-4F0A-9E6B-2A5C8D17F3B0}.Release|x64.Build.0 = Release|x64
+		{B94F1A6C-58E2-4D37-8C05-6E1D90A7B2C4}.Release|x64.ActiveCfg = Release|x64
+		{B94F1A6C-58E2-4D37-8C05-6E1D90A7B2C4}.Release|x64.Build.0 = Release|x64
+		{E16A3D8F-07B5-49C2-A4DE-91C3F5B8602A}.Release|x64.ActiveCfg = Release|x64
+		{E16A3D8F-07B5-49C2-A4DE-91C3F5B8602A}.Release|x64.Build.0 = Release|x64
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal

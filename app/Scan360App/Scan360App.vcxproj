@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <VCProjectVersion>17.0</VCProjectVersion>
+    <ProjectGuid>{7D0B6E52-3C41-4F0A-9E6B-2A5C8D17F3B0}</ProjectGuid>
+    <RootNamespace>Scan360App</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <PlatformToolset>v143</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="NuGetProps">
+    <Import Project="$(NuGetPackagesDir)Microsoft.AI.DirectML.$(DirectMLVersion)\build\Microsoft.AI.DirectML.props" Condition="Exists('$(NuGetPackagesDir)Microsoft.AI.DirectML.$(DirectMLVersion)\build\Microsoft.AI.DirectML.props')" />
+    <Import Project="$(NuGetPackagesDir)Microsoft.ML.OnnxRuntime.DirectML.$(OrtDmlVersion)\build\native\Microsoft.ML.OnnxRuntime.DirectML.props" Condition="Exists('$(NuGetPackagesDir)Microsoft.ML.OnnxRuntime.DirectML.$(OrtDmlVersion)\build\native\Microsoft.ML.OnnxRuntime.DirectML.props')" />
+  </ImportGroup>
+  <PropertyGroup>
+    <TargetName>HanakoLite</TargetName>
+    <LocalDebuggerWorkingDirectory>$(OutDir)</LocalDebuggerWorkingDirectory>
+    <!-- WebView2Loader를 정적 링크해서 WebView2Loader.dll을 따로 배포하지 않는다 -->
+    <WebView2LoaderPreference>Static</WebView2LoaderPreference>
+  </PropertyGroup>
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <LanguageStandard>stdcpp20</LanguageStandard>
+      <WarningLevel>Level4</WarningLevel>
+      <SDLCheck>true</SDLCheck>
+      <ConformanceMode>true</ConformanceMode>
+      <Optimization>MaxSpeed</Optimization>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <AdditionalOptions>/utf-8 /Zc:__cplusplus %(AdditionalOptions)</AdditionalOptions>
+      <PreprocessorDefinitions>NDEBUG;NOMINMAX;WIN32_LEAN_AND_MEAN;_UNICODE;UNICODE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>$(ProjectDir)src;$(ProjectDir)..\Scan360Core\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <!-- 별표는 링커가 푼다. 쓰지 않는 라이브러리는 들어가지 않는다 -->
+      <AdditionalDependencies>dwmapi.lib;cudart_static.lib;delayimp.lib;$(LibsDir)lib\*.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalLibraryDirectories>$(LiteCudaPath)lib\x64;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <!-- 함수마다 놓인 자리. 갑자기 꺼진 기록(Trouble.cpp)을 읽을 때 쓴다 -->
+      <GenerateMapFile>true</GenerateMapFile>
+      <MapFileName>$(OutDir)$(TargetName).map</MapFileName>
+      <!-- 기본값은 앞의 링크를 이어서 쓰는데, 그 캐시(iobj, ipdb)가 가끔 깨져 링크가 실패했다. 늘 처음부터 만든다 -->
+      <LinkTimeCodeGeneration>UseLinkTimeCodeGeneration</LinkTimeCodeGeneration>
+      <!-- ceres는 CUDA DLL(cublas 등)에 의존: 시작 때가 아니라 찍은 자리를 셈할 때 불러온다 (CudaRuntime.h 참고) -->
+      <DelayLoadDLLs>ceres.dll;%(DelayLoadDLLs)</DelayLoadDLLs>
+    </Link>
+    <Manifest>
+      <AdditionalManifestFiles>$(ProjectDir)Scan360App.manifest;%(AdditionalManifestFiles)</AdditionalManifestFiles>
+      <EnableDpiAwareness>false</EnableDpiAwareness>
+    </Manifest>
+    <PostBuildEvent>
+      <Message>UI 파일을 출력 폴더로 복사</Message>
+      <Command>robocopy "$(ProjectDir)ui" "$(OutDir)ui" /MIR /NJH /NJS /NP /NDL /NFL &gt;nul
+if %ERRORLEVEL% GEQ 8 exit 1
+exit 0</Command>
+    </PostBuildEvent>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="src\AppPaths.cpp" />
+    <ClCompile Include="src\Bridge.cpp" />
+    <ClCompile Include="src\CudaRuntime.cpp" />
+    <ClCompile Include="src\FileDialogs.cpp" />
+    <ClCompile Include="src\Language.cpp" />
+    <ClCompile Include="src\MainWindow.cpp" />
+    <ClCompile Include="src\MediaServer.cpp" />
+    <ClCompile Include="src\ObjectRequests.cpp" />
+    <ClCompile Include="src\Trouble.cpp" />
+    <ClCompile Include="src\WebViewDataDir.cpp" />
+    <ClCompile Include="src\WebViewHost.cpp" />
+    <ClCompile Include="src\main.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="src\AppPaths.h" />
+    <ClInclude Include="src\Bridge.h" />
+    <ClInclude Include="src\CudaRuntime.h" />
+    <ClInclude Include="src\FileDialogs.h" />
+    <ClInclude Include="src\Language.h" />
+    <ClInclude Include="src\MainWindow.h" />
+    <ClInclude Include="src\MediaServer.h" />
+    <ClInclude Include="src\Names.h" />
+    <ClInclude Include="src\ObjectRequests.h" />
+    <ClInclude Include="src\Trouble.h" />
+    <ClInclude Include="src\WebViewDataDir.h" />
+    <ClInclude Include="src\WebViewHost.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ResourceCompile Include="Scan360App.rc" />
+    <Image Include="Scan360.ico" />
+    <None Include="Scan360App.manifest" />
+    <None Include="ui\*.*" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Scan360Core\Scan360Core.vcxproj">
+      <Project>{B94F1A6C-58E2-4D37-8C05-6E1D90A7B2C4}</Project>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets">
+    <Import Project="$(NuGetPackagesDir)Microsoft.Web.WebView2.$(WebView2Version)\build\native\Microsoft.Web.WebView2.targets" Condition="Exists('$(NuGetPackagesDir)Microsoft.Web.WebView2.$(WebView2Version)\build\native\Microsoft.Web.WebView2.targets')" />
+    <Import Project="$(NuGetPackagesDir)Microsoft.AI.DirectML.$(DirectMLVersion)\build\Microsoft.AI.DirectML.targets" Condition="Exists('$(NuGetPackagesDir)Microsoft.AI.DirectML.$(DirectMLVersion)\build\Microsoft.AI.DirectML.targets')" />
+    <Import Project="$(NuGetPackagesDir)Microsoft.ML.OnnxRuntime.DirectML.$(OrtDmlVersion)\build\native\Microsoft.ML.OnnxRuntime.DirectML.targets" Condition="Exists('$(NuGetPackagesDir)Microsoft.ML.OnnxRuntime.DirectML.$(OrtDmlVersion)\build\native\Microsoft.ML.OnnxRuntime.DirectML.targets')" />
+    <Import Project="$(NuGetPackagesDir)Microsoft.Windows.ImplementationLibrary.$(WilVersion)\build\native\Microsoft.Windows.ImplementationLibrary.targets" Condition="Exists('$(NuGetPackagesDir)Microsoft.Windows.ImplementationLibrary.$(WilVersion)\build\native\Microsoft.Windows.ImplementationLibrary.targets')" />
+  </ImportGroup>
+  <Target Name="FindMaterials" BeforeTargets="PrepareForBuild">
+    <Error Condition="!Exists('$(LibsDir)lib\colmap_controllers.lib') Or !Exists('$(NuGetPackagesDir)Microsoft.Web.WebView2.$(WebView2Version)')" Text="라이브러리가 없습니다. python\python.exe tools\get_materials.py를 먼저 돌리세요 (README.md)" />
+  </Target>
+  <Target Name="CopyLibraryDlls" AfterTargets="Link">
+    <ItemGroup>
+      <LibraryDll Include="$(LibsDir)bin\*.dll" />
+    </ItemGroup>
+    <Copy SourceFiles="@(LibraryDll)" DestinationFolder="$(OutDir)" SkipUnchangedFiles="true" />
+  </Target>
+</Project>

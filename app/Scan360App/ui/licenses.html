@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>오픈소스</title>
+<style>
+/* 두 언어를 함께 적어 두고, 주소 끝이 #ja면 일본어만 보인다 */
+:root:has(#ja:target) [lang=ko],:root:not(:has(#ja:target)) main [lang=ja]{display:none}
+*{box-sizing:border-box}body{margin:0;background:#f3f6f9;color:#182b3f;font:15px/1.7 "Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+[lang=ja]{font-family:"Yu Gothic UI","Meiryo UI",sans-serif;word-break:auto-phrase}
+main{max-width:900px;margin:auto;padding:32px 5% 56px}header{border-bottom:3px solid #126865;padding:0 0 18px}
+h1{font-size:clamp(25px,4vw,34px);line-height:1.35;margin:0 0 8px}h2{font-size:20px;margin:28px 0 4px}p{margin:6px 0}a{color:#145b96}code{font-size:.93em}
+.note{margin:14px 0;padding:12px 16px;background:#e1efec;border-left:4px solid #167870}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:7px 10px;border-bottom:1px solid #d2dce4;text-align:left;vertical-align:top}th{white-space:nowrap}td:first-child{width:26%;font-weight:600}td:nth-child(2){width:24%}
+</style></head><body><span id="ja"></span><main>
+<header><h1><span lang="ko">이 프로그램에 쓴 오픈소스</span><span lang="ja">このプログラムで使っているオープンソース</span></h1>
+<p><span lang="ko">많은 분이 만들어 공개한 프로그램과 AI 모델 덕분에 만들 수 있었습니다. 고맙습니다.</span><span lang="ja">たくさんの方が公開してくださったプログラムとAIモデルのおかげで作れました。ありがとうございます。</span></p></header>
+<div class="note">
+<p><span lang="ko">라이선스 원문은 프로그램 폴더의 <code>licenses</code> 폴더에 있습니다.</span><span lang="ja">ライセンスの原文は、プログラムのフォルダーにある <code>licenses</code> フォルダーに入っています。</span></p>
+</div>
+<h2><span lang="ko">AI 모델</span><span lang="ja">AIモデル</span></h2>
+<table><thead><tr><th><span lang="ko">이름</span><span lang="ja">名前</span></th><th><span lang="ko">라이선스</span><span lang="ja">ライセンス</span></th><th><span lang="ko">하는 일</span><span lang="ja">役割</span></th></tr></thead><tbody>
+<tr><td><a href="https://huggingface.co/depth-anything/DA3NESTED-GIANT-LARGE-1.1" target="_blank" rel="noopener">Depth Anything 3</a></td><td>CC BY-NC 4.0</td><td><span lang="ko">사진에서 깊이를 어림합니다. 파일은 원본을 줄인 것입니다 (쓰지 않는 부분을 빼고 몸통의 값을 16비트로 바꿈)</span><span lang="ja">写真から奥行きを推定します。ファイルは元のものを小さくしています（使わない部分を外し、本体の値を16ビットに変更）</span></td></tr>
+<tr><td><a href="https://huggingface.co/microsoft/moge-2-vitl-normal" target="_blank" rel="noopener">MoGe-2</a></td><td>CC BY-NC-SA 4.0</td><td><span lang="ko">면이 향한 방향을 어림합니다</span><span lang="ja">面の向きを推定します</span></td></tr>
+<tr><td><a href="https://github.com/facebookresearch/sam2" target="_blank" rel="noopener">SAM 2.1</a></td><td>Apache-2.0</td><td><span lang="ko">사진에서 물체만 고릅니다</span><span lang="ja">写真から物体だけを選びます</span></td></tr>
+<tr><td><a href="https://github.com/Shiaoming/ALIKED" target="_blank" rel="noopener">ALIKED</a></td><td>BSD-3-Clause</td><td><span lang="ko">사진마다 알아보기 쉬운 점을 찾습니다</span><span lang="ja">写真ごとに見分けやすい点を探します</span></td></tr>
+<tr><td><a href="https://github.com/cvg/LightGlue" target="_blank" rel="noopener">LightGlue</a></td><td>Apache-2.0</td><td><span lang="ko">사진끼리 같은 점을 짝지어 잇습니다</span><span lang="ja">写真どうしの同じ点を組み合わせてつなぎます</span></td></tr>
+</tbody></table>
+<h2><span lang="ko">함께 도는 프로그램</span><span lang="ja">一緒に動くプログラム</span></h2>
+<table><thead><tr><th><span lang="ko">이름</span><span lang="ja">名前</span></th><th><span lang="ko">라이선스</span><span lang="ja">ライセンス</span></th><th><span lang="ko">하는 일</span><span lang="ja">役割</span></th></tr></thead><tbody>
+<tr><td><a href="https://github.com/harry7557558/spirula-studio" target="_blank" rel="noopener">Spirula Studio</a></td><td>GPL-3.0</td><td><span lang="ko">사진과 깊이로 3D 모양을 배웁니다</span><span lang="ja">写真と奥行きから3Dの形を学習します</span></td></tr>
+<tr><td><a href="https://www.python.org/" target="_blank" rel="noopener">Python</a></td><td>PSF</td><td><span lang="ko">AI 도구를 돌립니다</span><span lang="ja">AIツールを動かします</span></td></tr>
+<tr><td><a href="https://pytorch.org/" target="_blank" rel="noopener">PyTorch</a></td><td>BSD-3-Clause</td><td><span lang="ko">AI 모델을 계산합니다</span><span lang="ja">AIモデルを計算します</span></td></tr>
+<tr><td><a href="https://github.com/microsoft/onnxruntime" target="_blank" rel="noopener">ONNX Runtime</a></td><td>MIT</td><td><span lang="ko">AI 모델을 계산합니다</span><span lang="ja">AIモデルを計算します</span></td></tr>
+<tr><td><a href="https://docs.nvidia.com/cuda/eula/" target="_blank" rel="noopener">NVIDIA CUDA</a></td><td>NVIDIA EULA</td><td><span lang="ko">그래픽카드로 계산합니다</span><span lang="ja">グラフィックボードで計算します</span></td></tr>
+<tr><td><a href="https://numpy.org/" target="_blank" rel="noopener">NumPy</a></td><td>BSD-3-Clause</td><td><span lang="ko">AI 도구의 계산</span><span lang="ja">AIツールの計算</span></td></tr>
+<tr><td><a href="https://scipy.org/" target="_blank" rel="noopener">SciPy</a></td><td>BSD-3-Clause</td><td><span lang="ko">AI 도구의 계산</span><span lang="ja">AIツールの計算</span></td></tr>
+<tr><td><a href="https://ffmpeg.org/" target="_blank" rel="noopener">FFmpeg</a></td><td>LGPL-2.1+ / GPL-3.0</td><td><span lang="ko">아이폰 사진(HEIC)을 읽습니다</span><span lang="ja">iPhoneの写真（HEIC）を読み込みます</span></td></tr>
+</tbody></table>
+<h2><span lang="ko">앱에 들어간 라이브러리</span><span lang="ja">アプリに入っているライブラリ</span></h2>
+<table><thead><tr><th><span lang="ko">이름</span><span lang="ja">名前</span></th><th><span lang="ko">라이선스</span><span lang="ja">ライセンス</span></th><th><span lang="ko">하는 일</span><span lang="ja">役割</span></th></tr></thead><tbody>
+<tr><td><a href="https://github.com/colmap/colmap" target="_blank" rel="noopener">COLMAP</a></td><td>BSD-3-Clause</td><td><span lang="ko">찍은 자리와 텍스처, 표면 잇기의 바탕입니다. 일부는 코드를 옮겨 와 고쳐 씁니다</span><span lang="ja">撮った位置、テクスチャ、表面をつなぐ処理の土台です。一部はコードを取り込んで直しています</span></td></tr>
+<tr><td><a href="https://github.com/ceres-solver/ceres-solver" target="_blank" rel="noopener">Ceres Solver</a></td><td>BSD-3-Clause</td><td><span lang="ko">찍은 자리를 정밀하게 맞춥니다</span><span lang="ja">撮った位置を精密に合わせます</span></td></tr>
+<tr><td><a href="https://github.com/PoseLib/PoseLib" target="_blank" rel="noopener">PoseLib</a></td><td>BSD-3-Clause</td><td><span lang="ko">찍은 자리를 어림합니다</span><span lang="ja">撮った位置を推定します</span></td></tr>
+<tr><td><a href="https://github.com/DrTimothyAldenDavis/SuiteSparse" target="_blank" rel="noopener">SuiteSparse</a></td><td>LGPL-2.1+ / GPL-2.0+</td><td><span lang="ko">큰 방정식을 풉니다</span><span lang="ja">大きな方程式を解きます</span></td></tr>
+<tr><td><a href="https://github.com/OpenMathLib/OpenBLAS" target="_blank" rel="noopener">OpenBLAS</a></td><td>BSD-3-Clause</td><td><span lang="ko">행렬 계산</span><span lang="ja">行列の計算</span></td></tr>
+<tr><td><a href="https://github.com/CGAL/cgal" target="_blank" rel="noopener">CGAL</a></td><td>GPL-3.0+ / LGPL-3.0+</td><td><span lang="ko">구멍을 찾아 메웁니다</span><span lang="ja">穴を見つけて埋めます</span></td></tr>
+<tr><td><a href="https://gmplib.org/" target="_blank" rel="noopener">GMP</a></td><td>LGPL-3.0+</td><td><span lang="ko">정확한 계산</span><span lang="ja">正確な計算</span></td></tr>
+<tr><td><a href="https://github.com/opencv/opencv" target="_blank" rel="noopener">OpenCV</a></td><td>Apache-2.0</td><td><span lang="ko">사진을 다룹니다</span><span lang="ja">写真を扱います</span></td></tr>
+<tr><td><a href="https://github.com/AcademySoftwareFoundation/OpenImageIO" target="_blank" rel="noopener">OpenImageIO</a></td><td>Apache-2.0</td><td><span lang="ko">사진을 다룹니다</span><span lang="ja">写真を扱います</span></td></tr>
+<tr><td><a href="https://gitlab.com/libeigen/eigen" target="_blank" rel="noopener">Eigen</a></td><td>MPL-2.0</td><td><span lang="ko">행렬 계산</span><span lang="ja">行列の計算</span></td></tr>
+<tr><td><a href="https://www.boost.org/" target="_blank" rel="noopener">Boost</a></td><td>BSL-1.0</td><td><span lang="ko">여러 기본 기능</span><span lang="ja">さまざまな基本機能</span></td></tr>
+<tr><td><a href="https://github.com/google/glog" target="_blank" rel="noopener">glog</a></td><td>BSD-3-Clause</td><td><span lang="ko">기록</span><span lang="ja">記録</span></td></tr>
+<tr><td><a href="https://www.sqlite.org/" target="_blank" rel="noopener">SQLite</a></td><td>Public Domain</td><td><span lang="ko">사진에서 찾은 점을 저장합니다</span><span lang="ja">写真から見つけた点を保存します</span></td></tr>
+<tr><td><a href="https://zlib.net/" target="_blank" rel="noopener">zlib</a></td><td>Zlib</td><td><span lang="ko">Unity 패키지와 3D 파일을 압축합니다</span><span lang="ja">Unityパッケージと3Dファイルを圧縮します</span></td></tr>
+<tr><td><a href="https://github.com/nlohmann/json" target="_blank" rel="noopener">nlohmann/json</a></td><td>MIT</td><td><span lang="ko">설정과 결과를 저장합니다</span><span lang="ja">設定と結果を保存します</span></td></tr>
+<tr><td><a href="https://learn.microsoft.com/microsoft-edge/webview2/" target="_blank" rel="noopener">Microsoft Edge WebView2</a></td><td>BSD-3-Clause</td><td><span lang="ko">이 화면을 그립니다</span><span lang="ja">この画面を描きます</span></td></tr>
+<tr><td><a href="https://github.com/microsoft/wil" target="_blank" rel="noopener">WIL</a></td><td>MIT</td><td><span lang="ko">Windows 기능을 부릅니다</span><span lang="ja">Windowsの機能を呼び出します</span></td></tr>
+</tbody></table>
+</main></body></html>

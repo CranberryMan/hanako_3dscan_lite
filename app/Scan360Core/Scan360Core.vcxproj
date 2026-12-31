@@ -1,0 +1,110 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <VCProjectVersion>17.0</VCProjectVersion>
+    <ProjectGuid>{B94F1A6C-58E2-4D37-8C05-6E1D90A7B2C4}</ProjectGuid>
+    <RootNamespace>Scan360Core</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <PlatformToolset>v143</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <!-- 텍스처의 가림 셈(src\tex\visibility.cu)을 nvcc로 빌드한다 -->
+  <ImportGroup Label="ExtensionSettings">
+    <Import Project="$(VCTargetsPath)\BuildCustomizations\CUDA 13.4.props" />
+  </ImportGroup>
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <LanguageStandard>stdcpp20</LanguageStandard>
+      <WarningLevel>Level4</WarningLevel>
+      <SDLCheck>true</SDLCheck>
+      <ConformanceMode>true</ConformanceMode>
+      <Optimization>MaxSpeed</Optimization>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <AdditionalOptions>/utf-8 /Zc:__cplusplus %(AdditionalOptions)</AdditionalOptions>
+      <PreprocessorDefinitions>NDEBUG;NOMINMAX;WIN32_LEAN_AND_MEAN;_UNICODE;UNICODE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <!-- ONNX Runtime(DirectML)은 헤더만 쓴다. 링크와 DLL 복사는 Scan360App에서 -->
+      <AdditionalIncludeDirectories>$(ProjectDir)include;$(NuGetPackagesDir)Microsoft.ML.OnnxRuntime.DirectML.$(OrtDmlVersion)\build\native\include;$(NuGetPackagesDir)Microsoft.AI.DirectML.$(DirectMLVersion)\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+    </ClCompile>
+    <CudaCompile>
+      <TargetMachinePlatform>64</TargetMachinePlatform>
+      <!-- RTX 20~50에서 돌게 한다. RTX 20, 30, 40은 기계어로, RTX 50은 예비 코드(PTX compute_90)를 드라이버가 바꿔서 돌린다 -->
+      <CodeGeneration>compute_75,sm_75;compute_86,sm_86;compute_89,sm_89;compute_75,compute_75;compute_90,compute_90</CodeGeneration>
+      <AdditionalOptions>-std=c++17 --fmad=false --default-stream per-thread -Wno-deprecated-gpu-targets -Xcompiler "/utf-8 /Zc:__cplusplus" </AdditionalOptions>
+      <CudaRuntime>Static</CudaRuntime>
+      <Runtime>MD</Runtime>
+    </CudaCompile>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClInclude Include="include\scan360\ChildProcess.h" />
+    <ClInclude Include="include\scan360\GpuMemory.h" />
+    <ClInclude Include="include\scan360\Log.h" />
+    <ClInclude Include="include\scan360\Objects.h" />
+    <ClInclude Include="include\scan360\Progress.h" />
+    <ClInclude Include="include\scan360\Project.h" />
+    <ClInclude Include="include\scan360\Splat.h" />
+    <ClInclude Include="include\scan360\StringUtil.h" />
+    <ClInclude Include="include\scan360\Texture.h" />
+    <ClInclude Include="include\scan360\Version.h" />
+    <ClInclude Include="src\AdaptiveMesh.h" />
+    <ClInclude Include="src\ColmapUtil.h" />
+    <ClInclude Include="src\ColorPly.h" />
+    <ClInclude Include="src\LearnedMatch.h" />
+    <ClInclude Include="src\MeshEdit.h" />
+    <ClInclude Include="src\ObjectParts.h" />
+    <ClInclude Include="src\OnnxSession.h" />
+    <ClInclude Include="src\PhotoFile.h" />
+    <ClInclude Include="src\ReadBuffer.h" />
+    <ClInclude Include="src\SpirulaRun.h" />
+    <ClInclude Include="src\StageHistory.h" />
+    <ClInclude Include="src\UnityArchive.h" />
+    <ClInclude Include="src\tex\CloseGaps.h" />
+    <ClInclude Include="src\tex\MaskViews.h" />
+    <ClInclude Include="src\tex\MatchBorders.h" />
+    <ClInclude Include="src\tex\PhotoCuts.h" />
+    <ClInclude Include="src\tex\texture_fork.h" />
+    <ClInclude Include="src\tex\visibility.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="src\AdaptiveMesh.cpp" />
+    <ClCompile Include="src\ColmapUtil.cpp" />
+    <ClCompile Include="src\GpuMemory.cpp" />
+    <ClCompile Include="src\LearnedMatch.cpp" />
+    <ClCompile Include="src\Log.cpp" />
+    <ClCompile Include="src\ObjectAlign.cpp" />
+    <ClCompile Include="src\ObjectExport.cpp" />
+    <ClCompile Include="src\ObjectFill.cpp">
+      <AdditionalOptions>/bigobj %(AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+    <ClCompile Include="src\ObjectFormats.cpp" />
+    <ClCompile Include="src\ObjectMesh.cpp" />
+    <ClCompile Include="src\ObjectRefine.cpp" />
+    <ClCompile Include="src\Objects.cpp" />
+    <ClCompile Include="src\OnnxSession.cpp" />
+    <ClCompile Include="src\PhotoFile.cpp" />
+    <ClCompile Include="src\Project.cpp" />
+    <ClCompile Include="src\Splat.cpp" />
+    <ClCompile Include="src\StringUtil.cpp" />
+    <ClCompile Include="src\Texture.cpp" />
+    <ClCompile Include="src\tex\texture_fork.cpp" />
+    <CudaCompile Include="src\tex\visibility.cu" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets">
+    <Import Project="$(VCTargetsPath)\BuildCustomizations\CUDA 13.4.targets" />
+  </ImportGroup>
+</Project>

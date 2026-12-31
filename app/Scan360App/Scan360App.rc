@@ -1,0 +1,59 @@
+// Icon and program name, shared by HanakoLite.exe and the launcher.
+// This file is UTF-8.
+// Windows shows the name in its own display language (Explorer, Task Manager), so each language has its own block
+#pragma code_page(65001)
+#include <winres.h>
+
+#define NAME_KO L"하나코의 포토그라메트리 lite"
+#define NAME_JA L"はなこのフォトグラメトリ lite"
+
+LANGUAGE LANG_NEUTRAL, SUBLANG_NEUTRAL
+1 ICON "Scan360.ico"
+
+LANGUAGE LANG_KOREAN, SUBLANG_DEFAULT
+VS_VERSION_INFO VERSIONINFO
+ FILEVERSION 0,9,5,0
+ PRODUCTVERSION 0,9,5,0
+ FILEOS VOS_NT_WINDOWS32
+ FILETYPE VFT_APP
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "041204b0"
+        BEGIN
+            VALUE "FileDescription", NAME_KO
+            VALUE "ProductName", NAME_KO
+            VALUE "CompanyName", L"はなこα"
+            VALUE "FileVersion", "0.9.5"
+            VALUE "ProductVersion", "0.9.5"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x412, 1200
+    END
+END
+
+LANGUAGE LANG_JAPANESE, SUBLANG_DEFAULT
+VS_VERSION_INFO VERSIONINFO
+ FILEVERSION 0,9,5,0
+ PRODUCTVERSION 0,9,5,0
+ FILEOS VOS_NT_WINDOWS32
+ FILETYPE VFT_APP
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "041104b0"
+        BEGIN
+            VALUE "FileDescription", NAME_JA
+            VALUE "ProductName", NAME_JA
+            VALUE "CompanyName", L"はなこα"
+            VALUE "FileVersion", "0.9.5"
+            VALUE "ProductVersion", "0.9.5"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x411, 1200
+    END
+END

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>はなこα</title>
+<style>
+/* 두 언어를 함께 적어 두고, 주소 끝이 #ja면 일본어만 보인다 */
+:root:has(#ja:target) [lang=ko],:root:not(:has(#ja:target)) section [lang=ja]:not(.name){display:none}
+*{box-sizing:border-box}
+html{height:100%;background:linear-gradient(120deg,#f7cfc6,#fdf0ea 55%,#fff8f3) fixed}
+body{margin:0;min-height:100%;display:grid;color:#46222a;font:17px/1.9 "Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+[lang=ja]{font-family:"Yu Gothic UI","Meiryo UI",sans-serif;word-break:auto-phrase}
+main{display:flex;min-height:100vh}
+.me{display:block;height:100vh;width:auto;max-width:58%;object-fit:contain;object-position:left}
+section{flex:1;min-width:0;align-self:center;padding:56px clamp(20px,4vw,40px)}
+.keep{white-space:nowrap}
+h1{margin:0 0 18px;font-size:clamp(34px,6vw,50px);line-height:1.2;letter-spacing:.02em}
+p{margin:0}
+.links{display:grid;gap:10px;margin:28px 0 0;padding:0;list-style:none}
+.links a{display:block;padding:10px 16px;border-radius:12px;background:#fffc;border:1px solid #e9b3a8;color:#8f2436;font-weight:600;line-height:1.5;text-decoration:none}
+.links a:hover,.links a:focus-visible{background:#fff;border-color:#c4485a}
+.links small{display:block;font-weight:400;font-size:12px;color:#7a4a50;word-break:break-all}
+h2{margin:32px 0 10px;font-size:18px;line-height:1.4;letter-spacing:.02em}
+.thanks{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.thanks a{display:block;padding:5px 14px;border-radius:99px;background:#fff9;border:1px solid #e9b3a8;color:#8f2436;font-size:15px;font-weight:600;line-height:1.6;text-decoration:none}
+.thanks a:hover,.thanks a:focus-visible{background:#fff;border-color:#c4485a}
+@media (max-width:640px){main{display:block}.me{height:auto;width:100%;max-width:none}}
+</style></head><body><span id="ja"></span>
+<main>
+<img class="me" src="hanako.webp" width="1125" height="2000" alt="はなこα">
+<section>
+<h1 class="name" lang="ja">はなこα</h1>
+<div lang="ko">
+<p>지구를 사랑하고 모두를 사랑하는 <span class="keep">하나코 알파예요.</span></p>
+<p>전 인류의 행복을 목표로 하고 있어요.</p>
+<p>당신은 해피한가요?</p>
+</div>
+<div lang="ja">
+<p>地球を愛し、みんなを愛するはなこαです。</p>
+<p>全人類のハッピーを目指してます。</p>
+<p>あなたはハッピーしてますか？</p>
+</div>
+<ul class="links">
+<li><a href="https://vrchat.com/home/user/usr_6d0041b4-e242-43e9-999c-3d87c94eefb4" target="_blank" rel="noopener"><span lang="ko">VRChat 프로필</span><span lang="ja">VRCプロフィール</span><small>https://vrchat.com/home/user/usr_6d0041b4-e242-43e9-999c-3d87c94eefb4</small></a></li>
+<li><a href="https://x.com/ColaCOLA_GIRL" target="_blank" rel="noopener">X<small>https://x.com/ColaCOLA_GIRL</small></a></li>
+</ul>
+<h2>Special thanks</h2>
+<ul class="thanks">
+<li><a href="https://x.com/SoraHazmi" target="_blank" rel="noopener">@SoraHazmi</a></li>
+<li><a href="https://x.com/MizuhikoIto" target="_blank" rel="noopener">@MizuhikoIto</a></li>
+<li><a class="name" lang="ja" href="https://x.com/VRC_WorldTour" target="_blank" rel="noopener">VRC世界旅行</a></li>
+</ul>
+</section>
+</main></body></html>

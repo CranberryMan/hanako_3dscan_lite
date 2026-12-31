@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 하나코의 포토그라메트리 lite의 공통 빌드 설정. 모든 .vcxproj가 자동으로 가져온다. -->
+<Project>
+  <PropertyGroup>
+    <LiteRoot>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\'))</LiteRoot>
+
+    <!-- 출력 폴더: app\bin\Release\, 중간 파일: app\obj\<프로젝트>\Release\ -->
+    <OutDir>$(MSBuildThisFileDirectory)bin\$(Configuration)\</OutDir>
+    <IntDir>$(MSBuildThisFileDirectory)obj\$(MSBuildProjectName)\$(Configuration)\</IntDir>
+
+    <!-- 이미 빌드해 둔 라이브러리(COLMAP, OpenCV 등)와 NuGet 꾸러미. 무엇이 왜 있는지는 tools\get_materials.py에 적었다.
+         vcpkg를 부르지 않고 이 폴더의 것을 그대로 쓴다. 어떤 설정으로 빌드한 것인지는 vcpkg.json에 남겼다 -->
+    <LibsDir>$(LiteRoot)libs\x64-windows\</LibsDir>
+    <NuGetPackagesDir>$(LiteRoot)libs\packages\</NuGetPackagesDir>
+    <OrtDmlVersion>1.24.4</OrtDmlVersion>
+    <DirectMLVersion>1.15.4</DirectMLVersion>
+    <WebView2Version>1.0.4370.26</WebView2Version>
+    <WilVersion>1.0.260126.7</WilVersion>
+
+    <!-- 64비트 컴파일러와 링커를 쓴다. 기본값인 32비트 링커는 이 앱을 링크하다 메모리가 모자라 64비트로 다시 시작한다 -->
+    <PreferredToolArchitecture>x64</PreferredToolArchitecture>
+  </PropertyGroup>
+
+  <!-- MSVC 버전: 한 PC에 MSVC가 여러 벌이면 "v143"이 오래된 것을 고를 수 있다. 라이브러리는 최신(14.44)으로 빌드했으므로
+       앱도 최신으로 빌드해야 표준 라이브러리 기호가 맞는다 (안 맞으면 __std_max_element_d 같은 링크 오류). VS의 기본값 파일에서 읽는다 -->
+  <PropertyGroup Condition="'$(VCToolsVersion)' == '' And Exists('$(VsInstallRoot)\VC\Auxiliary\Build\Microsoft.VCToolsVersion.default.txt')">
+    <VCToolsVersion>$([System.IO.File]::ReadAllText('$(VsInstallRoot)\VC\Auxiliary\Build\Microsoft.VCToolsVersion.default.txt').Trim())</VCToolsVersion>
+  </PropertyGroup>
+
+  <!-- CUDA Toolkit 13.4 (tex\visibility.cu를 빌드하고 cudart를 링크한다). 설치 프로그램이 CUDA_PATH_V13_4를 정해 준다. 더 새 CUDA를 함께 깔아도 이것을 쓴다 -->
+  <PropertyGroup>
+    <LiteCudaPath Condition="'$(CUDA_PATH_V13_4)' != ''">$(CUDA_PATH_V13_4)\</LiteCudaPath>
+    <LiteCudaPath Condition="'$(CUDA_PATH_V13_4)' == ''">C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v13.4\</LiteCudaPath>
+  </PropertyGroup>
+
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <!-- COLMAP/glog/gflags를 쓰는 데 필요한 정의 (colmap-targets.cmake, glog-targets.cmake의 INTERFACE_COMPILE_DEFINITIONS와 같게) -->
+      <PreprocessorDefinitions>COLMAP_LSD_ENABLED;COLMAP_HASH_STD;GLOG_VERSION_MAJOR=0;GLOG_VERSION_MINOR=7;COLMAP_CGAL_ENABLED;COLMAP_DOWNLOAD_ENABLED;COLMAP_CUDA_ENABLED;COLMAP_MVS_ENABLED;COLMAP_GPU_ENABLED;GLOG_USE_GLOG_EXPORT;GLOG_USE_GFLAGS;GLOG_NO_ABBREVIATED_SEVERITIES;GFLAGS_IS_A_DLL=1;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>$(LibsDir)include;$(LibsDir)include\opencv4;$(LibsDir)include\eigen3;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <!-- <...>로 포함한 외부 헤더(FFmpeg, OpenCV 등)의 경고는 끈다. 우리 코드의 경고만 본다. -->
+      <TreatAngleIncludeAsExternal>true</TreatAngleIncludeAsExternal>
+      <ExternalWarningLevel>TurnOffAllWarnings</ExternalWarningLevel>
+    </ClCompile>
+  </ItemDefinitionGroup>
+</Project>
