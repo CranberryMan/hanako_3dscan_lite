@@ -6,6 +6,10 @@
 
 A Windows program that turns 20 to 40 photos taken around an object into a 3D model.
 
+<img src="images/result.webp" width="820" alt="3D model of a figure: front, shape without color, left, right">
+
+A figure made from 20 photos. The second view shows the shape without its color.
+
 - The desk and the background are removed automatically.
 - The result works in VRChat worlds (Unity), in 3D software such as Blender, and on 3D printers.
 - Everything runs on your own PC. Your photos are not sent anywhere.
